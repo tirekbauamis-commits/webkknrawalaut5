@@ -79,5 +79,5 @@ try {
     respond(['ok'=>true,'id'=>$id]);
 } catch (Throwable $e) {
     error_log($e->__toString());
-    respond(['error'=>'Tidak dapat menyimpan kegiatan. Periksa tabel weekly_activities di database.'],500);
+    respond(['error'=>'Tidak dapat menyimpan kegiatan. Periksa konfigurasi database dan tabel weekly_activities.'],500);
 }

@@ -3,12 +3,16 @@ dist/
 uploads/*
 !uploads/.gitkeep
 api/admin-config.local.php
+api/config.local.php
 
 .local-api.*.log
 .vite-server*.log
 hosting-upload/
 hosting-site.zip
 hosting-database-schema.sql
+zenhosta-upload/
+zenhosta-site.zip
+zenhosta-schema.sql
 .env
 .env.*
 !.env.example

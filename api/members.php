@@ -63,5 +63,5 @@ try {
     respond(['error'=>'Metode tidak didukung.'], 405);
 } catch (Throwable $e) {
     error_log($e->__toString());
-    respond(['error'=>'Tidak dapat mengakses database. Periksa konfigurasi Laragon dan impor database/schema.sql.'], 500);
+    respond(['error'=>'Tidak dapat mengakses database. Periksa api/config.local.php dan pastikan database/schema.sql sudah diimpor.'], 500);
 }

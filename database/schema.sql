@@ -17,18 +17,18 @@ CREATE TABLE IF NOT EXISTS members (
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
-INSERT INTO members (id, name, role) VALUES
- (1,'Febi Pangestu','Ketua Kelompok'),
- (2,'Septa Eka Darmawan','Wakil Ketua'),
- (3,'Viona Az-Zahwa Susilo','Bendahara'),
- (4,'Amelya Sayekti','Bendahara'),
- (5,'Umi Latifah','Humas'),
- (6,'Jechika Dwi Aryanti','Humas'),
- (7,'Salsabila Aulia Shafi','Publikasi dan Dokumentasi (PUBDOK)'),
- (8,'Mentari Tiara Putri','Publikasi dan Dokumentasi (PUBDOK)'),
- (9,'Aulia Kharisma','Publikasi dan Dokumentasi (PUBDOK)'),
- (10,'Frizca Azzahra Fasyah','Sekretaris'),
- (11,'Sella Selviana','Sekretaris')
+INSERT INTO members (id, name, role, bio) VALUES
+ (1,'Febi Pangestu','Ketua Kelompok',''),
+ (2,'Septa Eka Darmawan','Wakil Ketua',''),
+ (3,'Viona Az-Zahwa Susilo','Bendahara',''),
+ (4,'Amelya Sayekti','Bendahara',''),
+ (5,'Umi Latifah','Humas',''),
+ (6,'Jechika Dwi Aryanti','Humas',''),
+ (7,'Salsabila Aulia Shafi','Publikasi dan Dokumentasi (PUBDOK)',''),
+ (8,'Mentari Tiara Putri','Publikasi dan Dokumentasi (PUBDOK)',''),
+ (9,'Aulia Kharisma','Publikasi dan Dokumentasi (PUBDOK)',''),
+ (10,'Frizca Azzahra Fasyah','Sekretaris',''),
+ (11,'Sella Selviana','Sekretaris','')
 ON DUPLICATE KEY UPDATE name=VALUES(name), role=VALUES(role);
 
 CREATE TABLE IF NOT EXISTS weekly_activities (
