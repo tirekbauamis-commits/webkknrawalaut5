@@ -1,0 +1,11 @@
+node_modules/
+dist/
+uploads/*
+!uploads/.gitkeep
+api/admin-config.local.php
+
+.local-api.*.log
+.vite-server*.log
+.env
+.env.*
+!.env.example
