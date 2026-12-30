@@ -1,28 +1,15 @@
 # KKN-PLP Rawa Laut 5 — FKIP Universitas Lampung
 
-Website jurnal kelompok memakai React/Vite untuk tampilan, PHP untuk API admin, dan MySQL/MariaDB untuk penyimpanan bersama. Panduan file GitHub dan hosting ada di [DEPLOYMENT.md](DEPLOYMENT.md).
+Website jurnal kelompok: GitHub Pages untuk situs, Supabase untuk admin lintas perangkat, database bersama, dan foto unggahan. Panduan setup ada di [DEPLOYMENT.md](DEPLOYMENT.md).
 
-## Menjalankan tampilan lokal
+## GitHub Pages
 
-```powershell
-npm.cmd install
-npm.cmd run build
-```
+Alamat gratis: <https://tirekbauamis-commits.github.io/webkknrawalaut5/>. Agar data admin aktif, buat project Supabase dan tambahkan repository secrets `VITE_SUPABASE_URL` serta `VITE_SUPABASE_ANON_KEY`; lihat panduan deploy.
 
-Lalu buka `dist/index.html` dengan Live Server. Ini hanya pratinjau tampilan; Live Server tidak menjalankan PHP atau menyediakan penyimpanan bersama.
+## Menjalankan lokal
 
-## Menjalankan admin lokal dengan Laragon
+1. `npm.cmd install`
+2. Salin `.env.example` ke `.env.local`, lalu isi URL dan publishable/anon key Supabase.
+3. Jalankan `npm.cmd run dev`.
 
-1. Salin proyek ke folder `C:\laragon\www\web-kkn`.
-2. Jalankan Apache dan MySQL dari Laragon.
-3. Impor `database/schema.sql` melalui phpMyAdmin.
-4. Buat `api/admin-config.local.php` dari contoh di `api/admin-config.example.php` dan atur password admin.
-5. Build dengan `npm.cmd run build`, lalu buka `http://web-kkn.test`.
-
-Untuk mengubah koneksi MySQL, atur environment `KKN_DB_HOST`, `KKN_DB_USER`, `KKN_DB_PASS`, dan `KKN_DB_NAME`.
-
-## Agar perubahan admin berlaku di semua perangkat
-
-Deploy ke hosting yang memiliki PHP 8.2+, MySQL/MariaDB, dan penyimpanan file persisten. Semua perangkat harus membuka domain hosting yang sama. Biodata dan jurnal disimpan di database; foto unggahan disimpan di `uploads/`. GitHub Pages dan Live Server hanya dapat menyajikan pratinjau statis.
-
-Folder `dist/`, `node_modules/`, log, password, dan foto unggahan lokal tidak perlu masuk GitHub. Foto bawaan yang ingin tampil di situs ada di `public/images/` dan perlu ikut di-commit.
+Jangan masukkan password, service-role key, atau `.env.local` ke GitHub. Kunci publishable/anon memang dipakai frontend, dan akses datanya dibatasi oleh Row Level Security serta daftar admin di Supabase.
