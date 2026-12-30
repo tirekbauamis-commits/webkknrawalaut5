@@ -1,2 +1,10 @@
 DirectoryIndex index.php
 Options -Indexes
+RewriteEngine On
+
+# The PHP entry points render the Vite build from /dist. Keep asset URLs at
+# the site root while serving the actual files from that build directory.
+RewriteRule ^(assets|images)/(.*)$ dist/$1/$2 [L]
+
+# The one-page admin shortcut opens the login overlay in the main site.
+RewriteRule ^admin\.html$ admin.php [L]

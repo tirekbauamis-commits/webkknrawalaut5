@@ -1,34 +1,45 @@
 # Hosting KKN-PLP Rawa Laut 5
 
-## GitHub repository
+## Hosting live dengan admin lintas perangkat
 
-Create a private repository named `kkn-plp-rawa-laut-5`, then push this project to its `main` branch. GitHub Actions runs the frontend build and checks the PHP syntax on each push.
+Gunakan hosting web yang menjalankan PHP 8.2+ dan MySQL/MariaDB. GitHub menyimpan kode sumber; hosting PHP menyajikan situs dan API, sementara MySQL menyimpan biodata/jurnal dan folder `uploads/` menyimpan foto. GitHub Pages atau Live Server saja tidak dapat menyediakan perubahan admin bersama.
 
-Keep the repository private while it contains unpublished group material. Never commit `api/admin-config.local.php`, database passwords, hosting credentials, or real member data that should not be public. `.gitignore` excludes the local admin password file and local uploads.
+### Yang diunggah ke GitHub
 
-## Website and admin hosting
+Commit kode sumber proyek, termasuk:
 
-Use a web host that supports PHP 8.2 or newer and MySQL/MariaDB. GitHub Pages cannot run the PHP API or MySQL database, so it cannot provide shared, permanent admin edits for this project.
+- `.github/`
+- `api/` (tanpa `api/admin-config.local.php`)
+- `database/`
+- `public/` (termasuk seluruh foto di `public/images/`)
+- `src/`
+- `uploads/.gitkeep`
+- `.htaccess`, `admin.php`, `index.php`, `index.html`
+- `package.json`, `package-lock.json`, `vite.config.js`
+- `README.md`, `DEPLOYMENT.md`
 
-1. Build the site with `npm ci` and `npm run build`.
-2. Upload the project PHP files, the generated `dist/` directory, and the contents of `api/` to the host's document root. Do not upload `node_modules/`, `.git/`, local logs, or `api/admin-config.local.php` from a development computer.
-3. Create a MySQL database and database user in the hosting control panel. Import `database/schema.sql` using phpMyAdmin.
-4. Configure database credentials for PHP using the host's environment settings, or edit `api/config.php` to match the database account if the host does not provide environment variables.
-5. Copy `api/admin-config.example.php` on the server to `api/admin-config.local.php` and set a unique admin password. Keep this local config out of Git.
-6. Give the PHP process write permission to `uploads/` so member and weekly activity photos can be stored.
-7. Open the host's website URL, then test public viewing and admin sign-in. Admin changes are written through the PHP API to MySQL and `uploads/`.
+Jangan commit `.env`, `api/admin-config.local.php`, password database/admin, `node_modules/`, log, atau foto yang baru diunggah lewat situs. `.gitignore` sudah mengabaikan rahasia, `dist/`, dan isi lokal `uploads/`.
 
-The repository is the source of the code; the PHP host serves the live website and stores its data. To update the live site, push code to GitHub, rebuild with `npm run build`, and upload the updated project files to the PHP host. The database and `uploads/` should be retained during code updates.
+### Yang diunggah ke hosting PHP
 
-## GitHub setup from this computer
+Build aplikasi dengan `npm ci` lalu `npm run build`. Ke document root hosting, unggah:
 
-After creating the repository on GitHub, open PowerShell in the project folder and run:
+- `index.php`, `admin.php`, `.htaccess`
+- seluruh folder `dist/` hasil build
+- seluruh folder `api/`, kecuali file contoh dapat tetap disertakan; buat `api/admin-config.local.php` langsung di server
+- folder `uploads/` yang dapat ditulis oleh PHP
 
-```powershell
-git add -A
-git commit -m "Prepare KKN-PLP Rawa Laut 5 website"
-git remote add origin https://github.com/USERNAME/kkn-plp-rawa-laut-5.git
-git push -u origin main
-```
+Impor `database/schema.sql` sekali lewat phpMyAdmin. Atur kredensial `KKN_DB_HOST`, `KKN_DB_USER`, `KKN_DB_PASS`, dan `KKN_DB_NAME` di hosting. Buat `api/admin-config.local.php` di server dari `api/admin-config.example.php`, lalu ganti nilainya dengan password admin yang kuat. Jangan menimpa atau menghapus database dan `uploads/` saat memperbarui kode.
 
-Replace `USERNAME` with the GitHub account or organization that owns the repository. GitHub will ask you to sign in during the push if this computer is not authenticated.
+File `.htaccess` mengarahkan permintaan `/assets/` dan `/images/` ke file build di `dist/`. Hosting Apache harus mengizinkan aturan `.htaccess` (`AllowOverride All`). Situs dan `/api/` perlu berada pada domain/origin yang sama agar sesi login PHP dan token keamanan bekerja.
+
+Setelah deploy, buka domain hosting dari HP atau komputer, masuk lewat **Kelola jurnal**, lalu simpan perubahan. Semua perangkat yang membuka domain yang sama akan membaca data dari database yang sama. Foto anggota dan kegiatan disimpan di `uploads/`; pilih hosting yang menjaga file itu tetap ada dan menyediakan penyimpanan persisten.
+
+## Pratinjau lokal
+
+- Tampilan saja: jalankan `npm.cmd run build`, kemudian buka `dist/index.html` melalui Live Server. Login dan penyimpanan bersama tidak tersedia pada Live Server.
+- Uji API/admin lokal: jalankan Laragon (Apache dan MySQL), impor schema, pastikan proyek berada di `C:\laragon\www\web-kkn`, lalu buka `http://web-kkn.test`. Jangan gunakan URL Live Server untuk menguji PHP.
+
+## GitHub Pages
+
+Workflow `.github/workflows/pages.yml` dapat menerbitkan pratinjau statis. Pada alamat `*.github.io`, pengunjung dapat melihat situs, tetapi admin tidak aktif karena Pages tidak menjalankan PHP/MySQL. Untuk admin lintas perangkat, gunakan domain hosting PHP/MySQL seperti dijelaskan di atas.
