@@ -1,23 +1,14 @@
 # KKN-PLP Rawa Laut 5 — FKIP Universitas Lampung
 
-Website publik kelompok yang dipublikasikan gratis dengan GitHub Pages. Semua pengunjung memakai halaman yang sama. Tidak ada menu login atau admin di situs.
-
-## Alamat website
+Website jurnal publik kelompok, diterbitkan gratis memakai GitHub Pages. Tidak ada menu login/admin. Siapa pun dapat membuka alamat berikut:
 
 <https://tirekbauamis-commits.github.io/webkknrawalaut5/>
 
-Konten yang saya ubah atas permintaan pemilik akan dikirim ke branch `main` dan dipublikasikan otomatis oleh GitHub Actions. Foto kartu, TTL, playlist, dan jurnal yang sudah ada di Supabase tetap dibaca oleh website.
-
-## Supabase untuk konten bersama
-
-Buat project Supabase, lalu jalankan `supabase/setup.sql` sekali di SQL Editor. Simpan Project URL dan publishable/anon key sebagai repository secrets di GitHub: `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY`. Jangan pernah memakai atau mengunggah `service_role` key. Situs hanya membaca data publik; tidak ada fitur edit di browser.
-
-Jika pengaturan tersebut sudah ada, jangan reset tabel atau bucket karena itu tempat foto dan biodata lama tersimpan.
+Kalau pemilik ingin perubahan, saya perbarui konten proyek lalu mengirim commit ke branch `main`. GitHub Actions membangun dan menerbitkan versi terbaru agar semua pengunjung melihat perubahan yang sama.
 
 ## Menjalankan lokal
 
 1. Jalankan `npm.cmd ci`.
-2. Salin `.env.example` menjadi `.env.local` dan isi URL serta publishable/anon key.
-3. Jalankan `npm.cmd run dev`.
+2. Jalankan `npm.cmd run dev`.
 
-Jangan commit `.env.local` atau kredensial rahasia.
+Daftar anggota dan jurnal awal berada di `src/main.jsx`. Foto yang akan ditampilkan pada kartu perlu disimpan di `public/images/members/` dan dirujuk dari data anggota. Jangan menyimpan data rahasia ke repository publik.
