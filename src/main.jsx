@@ -5,7 +5,7 @@ import './style.css';
 
 const assetPath=path=>`${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 const initialMembers = [
- {id:1,name:'Febi Pangestu',role:'Ketua Kelompok',prodi:'Pendidikan Teknologi Informasi',photo:'',position:'50% 42%',zoom:1,instagram:'fbi.pngstu',birth:'Srigading · 11 Desember 2006',playlist:'https://open.spotify.com/playlist/3Q4fWFruE5YU8rWPSpE8vu',bio:''},
+ {id:1,name:'Febi Pangestu',role:'Ketua Kelompok',prodi:'Pendidikan Teknologi Informasi',photo:assetPath('images/members/febi-pangestu.png'),position:'50% 42%',zoom:1,instagram:'fbi.pngstu',birth:'Srigading · 11 Desember 2006',playlist:'https://open.spotify.com/playlist/3Q4fWFruE5YU8rWPSpE8vu',bio:''},
  {id:2,name:'Septa Eka Darmawan',role:'Wakil Ketua',prodi:'Pendidikan Pancasila dan Kewarganegaraan',photo:assetPath('images/members/septa-eka-darmawan.jpg'),position:'50% 42%',zoom:1,instagram:'septa_eka_darmawan',birth:'Rejosari Mataram · 3 September 2005',playlist:'https://open.spotify.com/playlist/56VhlkwmCSS61ttrCckrUh',bio:''},
  {id:3,name:'Viona Az-Zahwa Susilo',role:'Bendahara',prodi:'Pendidikan Fisika',photo:assetPath('images/members/viona-az-zahwa.jpg'),position:'50% 42%',zoom:1,instagram:'',birth:'Medan · 12 Mei 2006',playlist:'https://open.spotify.com/playlist/6Op4TBF6uZ566FYpJk3vep',bio:''},
  {id:4,name:'Amelya Sayekti',role:'Bendahara',prodi:'Pendidikan Biologi',photo:assetPath('images/members/amelya-sayekti.jpg'),position:'50% 42%',zoom:1,instagram:'a_melyaa0.5',birth:'Tanggamus · 16 Mei 2005',playlist:'https://open.spotify.com/playlist/0IcQhl7LmYYzu97zzqvmCm',bio:''},
