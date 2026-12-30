@@ -6,6 +6,9 @@ api/admin-config.local.php
 
 .local-api.*.log
 .vite-server*.log
+hosting-upload/
+hosting-site.zip
+hosting-database-schema.sql
 .env
 .env.*
 !.env.example
