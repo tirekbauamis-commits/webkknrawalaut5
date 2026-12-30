@@ -1,14 +1,15 @@
 # KKN-PLP Rawa Laut 5 — FKIP Universitas Lampung
 
-Frontend React/Vite, API PHP, MySQL/MariaDB. Produksi menggunakan satu domain hosting PHP/MySQL agar biodata, jurnal, dan foto yang disimpan admin tampil untuk semua pengunjung dan perangkat. Panduan Zenhosta ada di [DEPLOYMENT.md](DEPLOYMENT.md).
+Website jurnal kelompok: GitHub Pages untuk situs, Supabase untuk admin lintas perangkat, database bersama, dan foto unggahan. Panduan setup ada di [DEPLOYMENT.md](DEPLOYMENT.md).
 
-## Build
+## GitHub Pages
 
-```powershell
-npm.cmd ci
-npm.cmd run build
-```
+Alamat gratis: <https://tirekbauamis-commits.github.io/webkknrawalaut5/>. Agar data admin aktif, buat project Supabase dan tambahkan repository secrets `VITE_SUPABASE_URL` serta `VITE_SUPABASE_ANON_KEY`; lihat panduan deploy.
 
-Upload `index.php`, `admin.php`, `.htaccess`, `api/`, `dist/`, dan `uploads/` ke folder website Zenhosta. Buat database lewat cPanel, impor `database/schema.sql`, lalu buat `api/config.local.php` dan `api/admin-config.local.php` langsung di server dari file contoh.
+## Menjalankan lokal
 
-Jangan masukkan konfigurasi password/database, `node_modules/`, `dist/`, log, atau foto unggahan lokal ke GitHub. Foto bawaan ada di `public/images/`; foto yang dipilih admin disimpan permanen di folder `uploads/` hosting.
+1. `npm.cmd install`
+2. Salin `.env.example` ke `.env.local`, lalu isi URL dan publishable/anon key Supabase.
+3. Jalankan `npm.cmd run dev`.
+
+Jangan masukkan password, service-role key, atau `.env.local` ke GitHub. Kunci publishable/anon memang dipakai frontend, dan akses datanya dibatasi oleh Row Level Security serta daftar admin di Supabase.

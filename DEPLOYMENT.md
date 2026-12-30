@@ -1,45 +1,39 @@
-# Deploy ke Zenhosta
+# GitHub Pages + Supabase
 
-## Alur produksi
+GitHub Pages hosts the static website at `https://tirekbauamis-commits.github.io/webkknrawalaut5/`. Supabase provides the shared database, admin sign-in, and photo storage. The `*.github.io` address is a free subdomain; no custom domain purchase is needed.
 
-Situs produksi, API PHP, database MySQL, dan folder foto harus berada di akun hosting/domain Zenhosta yang sama. Seluruh HP dan browser membuka domain produksi yang sama; semua membaca database MySQL yang sama. GitHub menyimpan kode sumber, bukan database live.
+## One-time Supabase setup
 
-Zenhosta menyediakan cPanel, MySQL Databases/phpMyAdmin, hosting PHP, dan `.htaccess`. Lihat panduan resmi [hosting cPanel](https://www.zenhosta.com/hosting-cpanel/) dan [upload website](https://www.zenhosta.com/cara-upload-website-ke-hosting/). Pastikan versi PHP aktif minimal 8.2 serta ekstensi `mysqli` dan `fileinfo` tersedia.
+1. Create a Supabase account and a project on the Free plan.
+2. In **SQL Editor**, run `supabase/setup.sql` once.
+3. In **Authentication → Users**, create the admin user with an email and strong password. Disable public sign-ups in Auth settings so visitors cannot create accounts.
+4. In SQL Editor, add that account to the site-admin allowlist (replace the email):
 
-## Build untuk hosting
+   ```sql
+   insert into public.site_admins (user_id)
+   select id from auth.users where email = 'admin@example.com'
+   on conflict (user_id) do nothing;
+   ```
 
-Di PowerShell, dari folder proyek:
+5. In Supabase project settings, copy the **Project URL** and the **publishable/anon key**. Never use or publish the `service_role` key.
+6. In the GitHub repository, open **Settings → Secrets and variables → Actions → New repository secret**. Add:
+   - `VITE_SUPABASE_URL` = Project URL
+   - `VITE_SUPABASE_ANON_KEY` = publishable/anon key
+7. Open **Actions**, run **Publish GitHub Pages** with **Run workflow**, or push a commit to `main` to rebuild and publish.
+8. Open the Pages URL and use **Kelola jurnal** with the admin email and password from step 3.
 
-```powershell
-npm.cmd ci
-npm.cmd run build
-```
+The SQL policies allow public reads, while only users listed in `site_admins` may edit members, activities, or upload media. Uploaded files go to the public `site-media` bucket; never place private documents there.
 
-Jalankan build dari komputer lokal atau shell yang **tidak** menetapkan `GITHUB_ACTIONS=true`; build harus memakai base `/` untuk domain Zenhosta. Folder `dist/` akan dibuat di proyek. Upload `index.php`, `admin.php`, `.htaccess`, folder `api/`, folder hasil build `dist/`, dan folder `uploads/` ke `public_html`.
+## GitHub files
 
-File `.htaccess` diawali titik. Jika mengunggah satu-satu lewat cPanel, aktifkan **Settings → Show Hidden Files (dotfiles)**. Mengunggah ZIP paket hosting juga bisa mempertahankan nama `.htaccess`.
+Commit `.github/`, `src/`, `public/`, `supabase/`, `database/`, `api/`, `uploads/.gitkeep`, `.htaccess`, the HTML/PHP entry files, `package.json`, `package-lock.json`, `vite.config.js`, `.gitignore`, and documentation. The old PHP API is retained for local Laragon work but GitHub Pages does not execute it.
 
-## Database dan konfigurasi rahasia
+Do not commit `.env`, `api/admin-config.local.php`, Supabase service-role keys, passwords, `node_modules/`, `dist/`, logs, or locally uploaded photos. GitHub Actions builds `dist/` and embeds only the public Supabase URL and publishable key from repository secrets.
 
-1. Di cPanel, buat database MySQL serta user khusus, lalu berikan user itu akses penuh ke database.
-2. Di phpMyAdmin, pilih database baru tersebut dan impor `database/schema.sql` dari proyek lokal.
-3. Di cPanel File Manager, salin `api/config.example.php` menjadi `api/config.local.php`. Isi host (biasanya `localhost`), nama database, user, dan password sesuai cPanel.
-4. Salin `api/admin-config.example.php` menjadi `api/admin-config.local.php` dan ubah password admin menjadi password kuat yang baru.
-5. Jangan unggah `api/config.local.php` atau `api/admin-config.local.php` ke GitHub. `.gitignore` sudah mengecualikan keduanya.
-6. Pastikan `uploads/` dapat ditulis oleh PHP. Jangan hapus folder ini saat memperbarui file situs.
+## Local development
 
-## Menguji sinkronisasi
+Copy `.env.example` to `.env.local` and use your Supabase Project URL and publishable/anon key. Keep `.env.local` private. Start the frontend with `npm.cmd run dev`. Local PHP endpoints in `api/` are not used by this Supabase frontend.
 
-Buka domain HTTPS Zenhosta, login lewat **Kelola jurnal**, lalu ubah satu biodata atau kegiatan dan tekan simpan. Buka domain yang sama di HP atau browser lain; perubahan harus terbaca dari database. Admin di browser kedua perlu login sendiri. Foto baru tersimpan di `uploads/` dan path-nya disimpan di database.
+## Free plan limits
 
-Alamat GitHub Pages lama, jika masih aktif, hanya pratinjau statis: PHP tidak berjalan di sana, sehingga data MySQL Zenhosta tidak terhubung. Bagikan domain Zenhosta sebagai satu-satunya alamat produksi setelah DNS dan SSL aktif.
-
-## GitHub
-
-Commit `.github/`, `api/` tanpa file konfigurasi lokal, `database/`, `public/`, `src/`, `uploads/.gitkeep`, `.htaccess`, entry PHP/HTML, `package.json`, `package-lock.json`, `vite.config.js`, `.gitignore`, dan dokumentasi. Jangan commit `node_modules/`, `dist/`, log, password, atau foto unggahan lokal.
-
-Saat memperbarui situs, build lagi lalu unggah file aplikasi yang berubah. Jangan menimpa database atau menghapus file di `uploads/`. Simpan backup database dan foto secara berkala.
-
-## Lokal
-
-Untuk menguji API di Laragon, nyalakan Apache dan MySQL, impor `database/schema.sql`, lalu buat `api/config.local.php` dan `api/admin-config.local.php` seperti di atas. Buka alamat Laragon, misalnya `http://web-kkn.test`; Live Server hanya untuk pratinjau frontend, bukan untuk menguji PHP atau penyimpanan bersama.
+Supabase Free currently includes 500 MB database, 1 GB file storage, and up to two free projects. Free projects with too little activity can pause after a week; resume them from Supabase Dashboard. Check current quotas before adding many large photos.
