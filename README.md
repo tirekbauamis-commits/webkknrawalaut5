@@ -17,7 +17,13 @@ Laragon biasanya menggunakan pengguna database `root` tanpa kata sandi. Jika kon
 
 ## Pengembangan
 
-Buka `dist/index.html` dengan Live Server. Tombol **Kelola jurnal** menampilkan sandi di atas website yang sama. Di Live Server, mode admin lokal menyimpan perubahan kartu anggota dan jurnal di browser yang sedang dipakai. Mode lokal dipakai untuk pratinjau; data tidak otomatis tersinkron ke perangkat lain.
+Untuk membuka situs dengan Live Server:
+
+1. Dari terminal PowerShell pada folder proyek, jalankan `npm.cmd run build`.
+2. Buka folder `dist`, lalu klik kanan `index.html` dan pilih **Open with Live Server**.
+3. Jika browser masih menampilkan halaman putih, hentikan Live Server, jalankan lagi build lokal di atas, lalu buka kembali `dist/index.html`. Jangan buka `index.html` di folder utama dengan Live Server karena React perlu dibuild terlebih dahulu.
+
+Folder `dist` lokal memang tidak masuk GitHub. GitHub Actions membuatnya saat menerbitkan situs. Foto bawaan disimpan di `public/images` dan ikut disalin saat build. Tombol **Kelola jurnal** pada situs statis menyimpan perubahan di browser admin itu saja; upload foto lewat fitur tersebut tidak otomatis masuk ke situs publik atau perangkat pengunjung lain.
 
 Di hosting, siapkan PHP dan MySQL, impor `database/schema.sql`, lalu konfigurasi kata sandi admin di `api/admin-config.local.php` atau environment `KKN_ADMIN_PASSWORD`. Situs menggunakan API dan menyimpan perubahan ke database serta folder `uploads/`.
 ## Mengelola data
